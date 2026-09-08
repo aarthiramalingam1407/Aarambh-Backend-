@@ -1,0 +1,196 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoadmapStatus {
+  DRAFT
+  ACTIVE
+  COMPLETED
+  ARCHIVED
+}
+
+enum QuestionType {
+  SINGLE_CHOICE
+  MULTIPLE_CHOICE
+  TEXT
+  RATING
+}
+
+enum ProgressStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+model Student {
+  id                 String             @id @default(uuid()) @db.Char(36)
+  name               String             @db.VarChar(150)
+  email              String?            @unique @db.VarChar(255)
+  gradeLevel         String?            @map("grade_level") @db.VarChar(50)
+  educationLevel     String?            @map("education_level") @db.VarChar(100)
+  roadmaps           Roadmap[]
+  assessmentResults  AssessmentResult[]
+  progress           StudentProgress[]
+  skills             StudentSkill[]
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  @@map("students")
+}
+
+model Career {
+  id          String        @id @default(uuid()) @db.Char(36)
+  slug        String        @unique @db.VarChar(150)
+  title       String        @db.VarChar(150)
+  description String?       @db.Text
+  skills      CareerSkill[]
+  roadmaps    Roadmap[]
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  @@map("careers")
+}
+
+model Skill {
+  id                String        @id @default(uuid()) @db.Char(36)
+  slug              String        @unique @db.VarChar(150)
+  name              String        @unique @db.VarChar(150)
+  description       String?       @db.Text
+  careers           CareerSkill[]
+  students          StudentSkill[]
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+
+  @@map("skills")
+}
+
+model CareerSkill {
+  careerId   String   @map("career_id") @db.Char(36)
+  skillId    String   @map("skill_id") @db.Char(36)
+  importance Int      @default(1) @db.TinyInt
+  career     Career   @relation(fields: [careerId], references: [id], onDelete: Cascade)
+  skill      Skill    @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([careerId, skillId])
+  @@index([skillId])
+  @@map("career_skills")
+}
+
+model StudentSkill {
+  studentId        String   @map("student_id") @db.Char(36)
+  skillId          String   @map("skill_id") @db.Char(36)
+  proficiencyLevel Int      @map("proficiency_level") @db.TinyInt
+  student           Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  skill             Skill    @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  @@id([studentId, skillId])
+  @@index([skillId])
+  @@map("student_skills")
+}
+
+model Roadmap {
+  id          String          @id @default(uuid()) @db.Char(36)
+  studentId   String          @map("student_id") @db.Char(36)
+  careerId    String?         @map("career_id") @db.Char(36)
+  title       String          @db.VarChar(200)
+  description String?         @db.Text
+  status      RoadmapStatus   @default(DRAFT)
+  student     Student         @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  career      Career?         @relation(fields: [careerId], references: [id], onDelete: SetNull)
+  topics      RoadmapTopic[]
+  createdAt   DateTime        @default(now()) @map("created_at")
+  updatedAt   DateTime        @updatedAt @map("updated_at")
+
+  @@index([studentId])
+  @@index([careerId])
+  @@map("roadmaps")
+}
+
+model RoadmapTopic {
+  id              String            @id @default(uuid()) @db.Char(36)
+  roadmapId       String            @map("roadmap_id") @db.Char(36)
+  title           String            @db.VarChar(200)
+  description     String?           @db.Text
+  position        Int
+  estimatedMinutes Int?             @map("estimated_minutes")
+  roadmap         Roadmap           @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  progress        StudentProgress[]
+  createdAt       DateTime          @default(now()) @map("created_at")
+  updatedAt       DateTime          @updatedAt @map("updated_at")
+
+  @@unique([roadmapId, position])
+  @@index([roadmapId])
+  @@map("roadmap_topics")
+}
+
+model Assessment {
+  id          String             @id @default(uuid()) @db.Char(36)
+  title       String             @db.VarChar(200)
+  description String?            @db.Text
+  questions   AssessmentQuestion[]
+  results     AssessmentResult[]
+  createdAt   DateTime           @default(now()) @map("created_at")
+  updatedAt   DateTime           @updatedAt @map("updated_at")
+
+  @@map("assessments")
+}
+
+model AssessmentQuestion {
+  id           String       @id @default(uuid()) @db.Char(36)
+  assessmentId String       @map("assessment_id") @db.Char(36)
+  questionText String       @map("question_text") @db.Text
+  questionType QuestionType @map("question_type")
+  options      Json?
+  position     Int
+  points       Int          @default(1)
+  assessment   Assessment   @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+
+  @@unique([assessmentId, position])
+  @@index([assessmentId])
+  @@map("assessment_questions")
+}
+
+model AssessmentResult {
+  id           String     @id @default(uuid()) @db.Char(36)
+  studentId    String     @map("student_id") @db.Char(36)
+  assessmentId String     @map("assessment_id") @db.Char(36)
+  score        Decimal    @db.Decimal(10, 2)
+  maxScore     Decimal    @map("max_score") @db.Decimal(10, 2)
+  answers      Json?
+  completedAt  DateTime   @map("completed_at")
+  student      Student    @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  assessment   Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  @@index([studentId])
+  @@index([assessmentId])
+  @@map("assessment_results")
+}
+
+model StudentProgress {
+  id              String         @id @default(uuid()) @db.Char(36)
+  studentId       String         @map("student_id") @db.Char(36)
+  roadmapTopicId  String         @map("roadmap_topic_id") @db.Char(36)
+  status          ProgressStatus @default(NOT_STARTED)
+  progressPercent Int            @default(0) @map("progress_percent") @db.TinyInt
+  startedAt       DateTime?      @map("started_at")
+  completedAt     DateTime?      @map("completed_at")
+  student         Student        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  roadmapTopic    RoadmapTopic   @relation(fields: [roadmapTopicId], references: [id], onDelete: Cascade)
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+
+  @@unique([studentId, roadmapTopicId])
+  @@index([roadmapTopicId])
+  @@map("student_progress")
+}
