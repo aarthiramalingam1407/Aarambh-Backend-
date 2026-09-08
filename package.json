@@ -1,0 +1,37 @@
+{
+  "name": "aarambh-backend",
+  "version": "1.0.0",
+  "description": "Aarambh backend foundation for an AI-powered learning and career guidance platform",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "start:prod": "cross-env NODE_ENV=production node dist/server.js",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev --name initial_schema",
+    "db:health": "tsx src/scripts/database-health.ts"
+  },
+  "keywords": [
+    "aarambh",
+    "nodejs",
+    "typescript",
+    "express",
+    "backend"
+  ],
+  "author": "Aarambh",
+  "license": "MIT",
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "cross-env": "^10.0.0",
+    "prisma": "^7.9.1",
+    "tsx": "^4.19.1",
+    "typescript": "^5.7.2"
+  }
+}
