@@ -2,6 +2,7 @@ import express, { Application, NextFunction, Request, Response } from 'express';
 
 import careerRoutes from './routes/career.routes';
 import roadmapRoutes from './routes/roadmap.routes';
+import roadmapTopicRoutes from './routes/roadmapTopic.routes';
 import skillRoutes from './routes/skill.routes';
 import studentRoutes from './routes/student.routes';
 import studentSkillRoutes from './routes/student-skill.routes';
@@ -31,6 +32,7 @@ app.use('/api/students', studentRoutes);
 app.use('/api/skills', skillRoutes);
 app.use('/api/careers', careerRoutes);
 app.use('/api/roadmaps', roadmapRoutes);
+app.use('/api/roadmap-topics', roadmapTopicRoutes);
 app.use('/api/student-skills', studentSkillRoutes);
 
 app.use((_req: Request, res: Response) => {
