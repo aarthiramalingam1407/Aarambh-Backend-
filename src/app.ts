@@ -8,6 +8,7 @@ import roadmapRoutes from './routes/roadmap.routes';
 import roadmapTopicRoutes from './routes/roadmapTopic.routes';
 import skillRoutes from './routes/skill.routes';
 import studentRoutes from './routes/student.routes';
+import studentProgressRoutes from './routes/studentProgress.routes';
 import studentSkillRoutes from './routes/student-skill.routes';
 
 const app: Application = express();
@@ -40,6 +41,7 @@ app.use('/api/assessments', assessmentRoutes);
 app.use('/api/assessment-questions', assessmentQuestionRoutes);
 app.use('/api/assessment-results', assessmentResultRoutes);
 app.use('/api/student-skills', studentSkillRoutes);
+app.use('/api/student-progress', studentProgressRoutes);
 
 app.use((_req: Request, res: Response) => {
   res.status(404).json({
