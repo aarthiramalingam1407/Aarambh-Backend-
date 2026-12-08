@@ -18,6 +18,7 @@ const allowedOrigins = [
   'http://localhost:5173',
   'http://127.0.0.1:5173',
   'https://aarthiramalingam1407.github.io',
+  'https://aarambh-frontend-production.up.railway.app',
 ];
 
 app.use(cors({
