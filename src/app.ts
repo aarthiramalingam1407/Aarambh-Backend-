@@ -1,5 +1,6 @@
 import express, { Application, NextFunction, Request, Response } from 'express';
 
+import cors from 'cors';
 import assessmentRoutes from './routes/assessment.routes';
 import assessmentQuestionRoutes from './routes/assessmentQuestion.routes';
 import assessmentResultRoutes from './routes/assessmentResult.routes';
@@ -13,6 +14,15 @@ import studentSkillRoutes from './routes/student-skill.routes';
 
 const app: Application = express();
 
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'https://aarthiramalingam1407.github.io',
+];
+
+app.use(cors({
+  origin: allowedOrigins,
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

@@ -54,6 +54,10 @@ export const getAllRoadmaps = async (): Promise<Roadmap[]> => {
 export const getRoadmapById = async (id: string): Promise<Roadmap | null> => {
   return prisma.roadmap.findUnique({
     where: { id },
+    include: {
+      career: true,
+      topics: true,
+    },
   });
 };
 
