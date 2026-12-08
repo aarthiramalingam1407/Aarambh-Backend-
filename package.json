@@ -1,44 +1,45 @@
 {
-    "name": "aarambh-backend",
-    "version": "1.0.0",
-    "description": "Aarambh backend foundation for an AI-powered learning and career guidance platform",
-    "main": "dist/server.js",
-    "scripts": {
-        "dev": "tsx watch src/server.ts",
-        "build": "tsc -p tsconfig.json",
-        "start": "node dist/server.js",
-        "start:prod": "cross-env NODE_ENV=production node dist/server.js",
-        "db:generate": "prisma generate",
-        "db:migrate": "prisma migrate dev --name initial_schema",
-        "db:health": "tsx src/scripts/database-health.ts",
-        "test": "vitest run",
-        "db:seed": "tsx src/scripts/seed-careers.ts"
-    },
-    "keywords": [
-        "aarambh",
-        "nodejs",
-        "typescript",
-        "express",
-        "backend"
-    ],
-    "author": "Aarambh",
-    "license": "MIT",
-    "dependencies": {
-        "@prisma/client": "^6.19.0",
-        "cors": "^2.8.6",
-        "dotenv": "^16.4.5",
-        "express": "^4.19.2"
-    },
-    "devDependencies": {
-        "@types/cors": "^2.8.19",
-        "@types/express": "^5.0.0",
-        "@types/node": "^22.10.2",
-        "@types/supertest": "^7.2.1",
-        "cross-env": "^10.0.0",
-        "prisma": "^6.19.0",
-        "supertest": "^7.2.2",
-        "tsx": "^4.19.1",
-        "typescript": "^5.7.2",
-        "vitest": "^5.0.0"
-    }
+  "name": "aarambh-backend",
+  "version": "1.0.0",
+  "description": "Aarambh backend foundation for an AI-powered learning and career guidance platform",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "start:prod": "cross-env NODE_ENV=production node dist/server.js",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev --name initial_schema",
+    "db:health": "tsx src/scripts/database-health.ts",
+    "test": "vitest run",
+    "db:seed": "tsx src/scripts/seed-careers.ts",
+    "postinstall": "prisma generate"
+  },
+  "keywords": [
+    "aarambh",
+    "nodejs",
+    "typescript",
+    "express",
+    "backend"
+  ],
+  "author": "Aarambh",
+  "license": "MIT",
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/supertest": "^7.2.1",
+    "cross-env": "^10.0.0",
+    "prisma": "^6.19.0",
+    "supertest": "^7.2.2",
+    "tsx": "^4.19.1",
+    "typescript": "^5.7.2",
+    "vitest": "^5.0.0"
+  }
 }
